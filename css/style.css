@@ -1,0 +1,290 @@
+:root{
+  --bg:#f6f8fb; 
+  --card:#ffffff; 
+  --accent:#2b6ef6; 
+  --muted:#666;
+  --success:#27ae60; 
+  --danger:#e74c3c;
+  --radius:12px;
+  font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+*{box-sizing:border-box}
+
+/* Background Image */
+body {
+  background: url("/image.png") no-repeat center center/cover fixed;
+}
+
+/* ---------------- HEADER ---------------- */
+header{
+  display:flex; 
+  justify-content:center;
+  align-items:center;
+  padding:16px 20px; 
+  background:rgba(255,255,255,0.3);
+  backdrop-filter: blur(8px);
+  border-bottom:1px solid rgba(255,255,255,0.5);
+  position:relative;
+}
+
+header h1{
+  margin:0;
+  font-size:22px;
+  font-weight:700;
+}
+
+/* Right-side logout fixed */
+#user-area{
+  position:absolute;
+  right:20px;
+  top:14px;
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+
+/* ---------------- LAYOUT ---------------- */
+.container{
+  display:flex; 
+  gap:20px; 
+  padding:20px; 
+  max-width:1200px; 
+  margin:25px auto;
+}
+
+/* Sidebar */
+.card{
+  background:rgba(255,255,255,0.6);
+  backdrop-filter: blur(12px);
+  border-radius:var(--radius); 
+  padding:18px; 
+  box-shadow:0 8px 25px rgba(0,0,0,0.12);
+  border:1px solid rgba(255,255,255,0.4);
+}
+
+.sidebar{
+  width:270px;
+}
+
+.main{
+  flex:1;
+}
+
+/* ---------------- CLASS LIST ---------------- */
+.class-list{
+  list-style:none;
+  padding:0;
+  margin:10px 0;
+  max-height:300px;
+  overflow:auto;
+}
+
+.class-list li{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:10px;
+  border-radius:10px;
+  cursor:pointer;
+  transition:0.2s;
+}
+
+.class-list li:hover{
+  background:rgba(255,255,255,0.55);
+}
+
+.class-list li.active{
+  background:rgba(43,110,246,0.25);
+  color:#fff;
+}
+
+.class-list li .meta{
+  font-size:13px;
+  color:var(--muted);
+}
+
+/* ---------------- INPUTS ---------------- */
+.inline-form{
+  display:flex;
+  gap:10px;
+  margin-top:12px;
+}
+
+.inline-form input{
+  flex:1;
+  padding:10px;
+  border:1px solid #e0e3ea;
+  border-radius:10px;
+}
+
+.inline-form button{
+  padding:10px 14px;
+  border-radius:10px;
+  border:none;
+  background:var(--accent);
+  color:#fff;
+  cursor:pointer;
+}
+
+/* Smaller version */
+.inline-form.small input{
+  padding:8px;
+}
+
+.inline-form.small select{
+  padding:8px;
+  border:1px solid #e0e3ea;
+  border-radius:10px;
+  background:#fff;
+}
+
+/* ---------------- CONTROLS ---------------- */
+.controls{
+  margin-top:14px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.controls button{
+  padding:10px;
+  border-radius:10px;
+  border:1px solid #e0e3ea;
+  background:#fff;
+  cursor:pointer;
+}
+
+/* ---------------- TOP ROW ---------------- */
+.top-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:14px;
+}
+
+/* ---------------- CALENDAR CONTAINER (FIXED) ---------------- */
+.main.card {
+  background: rgba(255,255,255,0.45);
+  backdrop-filter: blur(15px);
+  border-radius:20px;
+  padding:25px;
+  border: 1px solid rgba(255,255,255,0.5);
+  box-shadow: 0 12px 35px rgba(0,0,0,0.20);
+}
+
+/* ---------------- CALENDAR GRID ---------------- */
+.calendar{
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  gap:10px;
+}
+
+/* ---------------- DAY BOXES ---------------- */
+.day{
+  min-height:85px;
+  padding:12px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,0.45);
+  background:rgba(255,255,255,0.65);
+  backdrop-filter: blur(6px);
+  box-shadow:0 4px 12px rgba(0,0,0,0.15);
+  transition:0.25s;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+
+.day:hover{
+  transform:translateY(-4px);
+  box-shadow:0 8px 25px rgba(0,0,0,0.20);
+}
+
+.day .date-num{
+  font-weight:600;
+  font-size:17px;
+}
+
+.day.today{
+  border:2px solid var(--accent);
+  background:rgba(50,120,255,0.2);
+}
+
+.day.other-month{
+  opacity:0.5;
+}
+
+/* ---------------- BADGE ---------------- */
+.badge{
+  padding:3px 6px;
+  border-radius:999px;
+  background:#2b6ef6;
+  color:#fff;
+  font-size:11px;
+}
+
+/* ---------------- TABLE ---------------- */
+.attendance-table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:14px;
+}
+
+.attendance-table th,
+.attendance-table td{
+  padding:10px;
+  border-bottom:1px solid #edf1f6;
+}
+
+.status-btn{
+  padding:7px 12px;
+  border-radius:10px;
+  border:none;
+  cursor:pointer;
+}
+
+.status-present{ background:var(--success); color:#fff; }
+.status-absent{ background:var(--danger); color:#fff; }
+
+.ghost{
+  background:transparent;
+  border:1px solid #d0d4df;
+  padding:7px;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+/* ---------------- SUMMARY ---------------- */
+.summary-box{
+  margin-top:20px;
+  padding:20px;
+  border-radius:14px;
+  background:rgba(255,255,255,0.65);
+  backdrop-filter: blur(6px);
+  box-shadow:0 8px 18px rgba(0,0,0,0.10);
+}
+
+#presentList li{
+  padding:8px;
+  background:#d7ffe6;
+  border-radius:10px;
+  margin-bottom:8px;
+}
+
+#absentList li{
+  padding:8px;
+  background:#ffdada;
+  border-radius:10px;
+  margin-bottom:8px;
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+@media (max-width:880px){
+  .container{
+    flex-direction:column;
+    padding:12px;
+  }
+  .sidebar{
+    width:100%;
+  }
+}
